@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5fbff, #eaf4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: #fffef9;
+    width: 320px;
+    padding: 30px 20px 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .snowman {
+    width: 140px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+  }
+
+  .open-btn {
+    background: #1da1f2;
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .open-btn:active {
+    transform: scale(0.96);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <!-- replace with your snowman image -->
+  <img src="snowman.png" class="snowman">
+
+  <div class="title">This Christmas,</div>
+  <div class="subtitle">something special for you</div>
+
+  <!-- ✅ WORKING REDIRECT -->
+  <a href="cards.html">
+    <button class="open-btn">Open it</button>
+  </a>
+</div>
+
+</body>
+</html>

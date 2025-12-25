@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5fbff, #eaf4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* soft snow dots */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(#cfe9f7 2px, transparent 2px),
+      radial-gradient(#dff2ff 2px, transparent 2px);
+    background-size: 80px 80px, 120px 120px;
+    opacity: 0.6;
+    z-index: -1;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  .title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 22px;
+  }
+
+  .gift-box {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* 🔥 BIGGER GIFT */
+  .gift {
+    width: 200px;   /* increased size */
+  }
+
+  /* 🎯 Button on RIGHT side of gift */
+  .tap-btn {
+    position: absolute;
+    top: 18px;
+    right: -45px;
+    background: #ffe6eb;
+    color: #e63946;
+    padding: 8px 18px;
+    border-radius: 22px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">For someone special</div>
+
+  <div class="gift-box">
+    <img src="gift.png" class="gift">
+    <div class="tap-btn" onclick="goNext()">Tap me!</div>
+  </div>
+</div>
+
+<script>
+  function goNext() {
+    window.location.href = "next.html";
+  }
+</script>
+
+</body>
+</html>

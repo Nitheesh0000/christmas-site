@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for you</title>
+
+<!-- Google Font (matches your style) -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3f8fb, #e8f1f8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Container */
+.wrapper {
+  background: #fffdf8;
+  padding: 30px 20px 40px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+}
+
+/* Heading */
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 34px;
+  color: #333;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* Cards layout */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Individual card */
+.card {
+  width: 90px;
+  height: 120px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* Curved alignment */
+.card:nth-child(1) { transform: rotate(-8deg); }
+.card:nth-child(2) { transform: rotate(-3deg); }
+.card:nth-child(3) { transform: rotate(4deg); }
+.card:nth-child(4) { transform: rotate(-2deg); }
+.card:nth-child(5) { transform: rotate(6deg); }
+
+/* Inner flip */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* Flip state */
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card faces */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    0 0 0 6px #fff,
+    0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Front */
+.card-front {
+  background: #ffe6e6;
+  font-size: 26px;
+}
+
+/* Back */
+.card-back {
+  background: #fff;
+  transform: rotateY(180deg);
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Heart */
+.heart {
+  color: #ff5c8a;
+  font-size: 26px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="title">Just for you</div>
+  <div class="subtitle">I don’t need a gift, because...</div>
+
+  <div class="cards">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front"><span class="heart">❤</span></div>
+        <div class="card-back">You</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front"><span class="heart">❤</span></div>
+        <div class="card-back">are</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front"><span class="heart">❤</span></div>
+        <div class="card-back">my</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front"><span class="heart">❤</span></div>
+        <div class="card-back">cutest</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front"><span class="heart">❤</span></div>
+        <div class="card-back">gift 🎁</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let flippedCount = 0;
+const totalCards = document.querySelectorAll('.card').length;
+
+function flip(card) {
+  if (!card.classList.contains('flipped')) {
+    card.classList.add('flipped');
+    flippedCount++;
+  }
+
+  if (flippedCount === totalCards) {
+    setTimeout(() => {
+      window.location.href = "santa.html";
+    }, 1200);
+  }
+}
+</script>
+
+</body>
+</html>
